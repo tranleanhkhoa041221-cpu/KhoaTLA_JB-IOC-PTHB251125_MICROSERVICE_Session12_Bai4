@@ -5,13 +5,13 @@ services:
     image: quickbite-email-service:latest
     container_name: quickbite-email
     ports:
-      - "8081:8081"
+      - "${EMAIL_SERVER_PORT}:${EMAIL_SERVER_PORT}"
     environment:
-      DB_HOST: postgres
-      DB_PORT: 5432
-      EMAIL_DB_NAME: quickbite_email_db
-      EMAIL_DB_USERNAME: email_admin
-      EMAIL_DB_PASSWORD: secret
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT}
+      EMAIL_DB_NAME: ${EMAIL_DB_NAME}
+      EMAIL_DB_USERNAME: ${EMAIL_DB_USERNAME}
+      EMAIL_DB_PASSWORD: ${EMAIL_DB_PASSWORD}
     networks:
       - quickbite-net
 
@@ -19,13 +19,13 @@ services:
     image: quickbite-order-service:latest
     container_name: quickbite-order
     ports:
-      - "8082:8082"
+      - "${ORDER_SERVER_PORT}:${ORDER_SERVER_PORT}"
     environment:
-      DB_HOST: postgres
-      DB_PORT: 5432
-      ORDER_DB_NAME: quickbite_order_db
-      ORDER_DB_USERNAME: order_admin
-      ORDER_DB_PASSWORD: secret
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT}
+      ORDER_DB_NAME: ${ORDER_DB_NAME}
+      ORDER_DB_USERNAME: ${ORDER_DB_USERNAME}
+      ORDER_DB_PASSWORD: ${ORDER_DB_PASSWORD}
     networks:
       - quickbite-net
 
@@ -33,13 +33,13 @@ services:
     image: quickbite-product-service:latest
     container_name: quickbite-product
     ports:
-      - "8083:8083"
+      - "${PRODUCT_SERVER_PORT}:${PRODUCT_SERVER_PORT}"
     environment:
-      DB_HOST: postgres
-      DB_PORT: 5432
-      PRODUCT_DB_NAME: quickbite_product_db
-      PRODUCT_DB_USERNAME: product_admin
-      PRODUCT_DB_PASSWORD: secret
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT}
+      PRODUCT_DB_NAME: ${PRODUCT_DB_NAME}
+      PRODUCT_DB_USERNAME: ${PRODUCT_DB_USERNAME}
+      PRODUCT_DB_PASSWORD: ${PRODUCT_DB_PASSWORD}
     networks:
       - quickbite-net
 
@@ -47,13 +47,13 @@ services:
     image: quickbite-promotion-service:latest
     container_name: quickbite-promotion
     ports:
-      - "8084:8084"
+      - "${PROMOTION_SERVER_PORT}:${PROMOTION_SERVER_PORT}"
     environment:
-      DB_HOST: postgres
-      DB_PORT: 5432
-      PROMOTION_DB_NAME: quickbite_promotion_db
-      PROMOTION_DB_USERNAME: promo_admin
-      PROMOTION_DB_PASSWORD: secret
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT}
+      PROMOTION_DB_NAME: ${PROMOTION_DB_NAME}
+      PROMOTION_DB_USERNAME: ${PROMOTION_DB_USERNAME}
+      PROMOTION_DB_PASSWORD: ${PROMOTION_DB_PASSWORD}
     networks:
       - quickbite-net
 
